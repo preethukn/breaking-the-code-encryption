@@ -1,0 +1,6 @@
+{
+  "name": "Breaking the Code",
+  "description": "An advanced cryptographic tool for educational simulation of classical and modern encryption attacks, featuring real-time analysis and AI-powered security evaluation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["AI Analysis", "Cryptographic Simulations", "Secure File Processing"]
+}

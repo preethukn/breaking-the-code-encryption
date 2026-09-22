@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role management",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Simulation": {
+      "title": "Simulation",
+      "description": "Log of a cryptographic simulation run",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "algorithm": { "type": "string" },
+        "type": { "type": "string", "enum": ["encryption", "decryption", "attack"] },
+        "plaintext": { "type": "string" },
+        "ciphertext": { "type": "string" },
+        "key": { "type": "string" },
+        "executionTime": { "type": "number" },
+        "success": { "type": "boolean" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "algorithm", "type", "timestamp"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Saved performance and analysis reports",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "data": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/simulations/{simulationId}": {
+      "schema": "Simulation",
+      "description": "Execution logs for analytics"
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Saved reports"
+    }
+  }
+}
